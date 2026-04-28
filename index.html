@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ Sơ Cá Nhân - Bác Sĩ Tương Lai</title>
+    <style>
+        /* === PHẦN CSS ĐÃ CHỈNH SỬA ĐỂ ẢNH VỪA VẶN HƠN === */
+        :root {
+            --primary-color: #005f73;
+            --secondary-color: #0a9396;
+            --bg-color: #e0fbfc;
+            --text-color: #333333;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        /* Nút quay lại */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding: 8px 15px;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .back-btn img {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            object-fit: contain;
+        }
+
+        /* Thẻ hồ sơ */
+        .profile-card {
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 95, 115, 0.1);
+            display: flex;
+            overflow: hidden;
+            border-top: 6px solid var(--primary-color);
+        }
+
+        /* === CHỈNH SỬA: Phần chứa ảnh (CHUNG CHO CẢ HAI) === */
+        .profile-image {
+            flex: 0 0 35%;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* === CHỈNH SỬA: Ảnh thực tế === */
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Giữ lấp đầy nhưng không biến dạng */
+            position: absolute;
+            
+            /* THÊM DÒNG NÀY ĐỂ GIỮ KHUÔN MẶT */
+            object-position: top center; /* Giữ lại phần trên (khuôn mặt) thay vì cắt từ tâm */
+        }
+
+        /* Phần nội dung bên phải */
+        .profile-info {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .header {
+            border-bottom: 2px dashed var(--secondary-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0;
+            color: var(--primary-color);
+            font-size: 2.2em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-top: 10px;
+            box-shadow: 0 2px 5px rgba(10, 147, 150, 0.3);
+        }
+
+        .basic-info {
+            list-style: none;
+            margin-bottom: 25px;
+            font-size: 1.05em;
+        }
+
+        .basic-info li {
+            margin-bottom: 10px;
+            display: flex;
+        }
+
+        .basic-info strong {
+            color: var(--primary-color);
+            width: 100px;
+            flex-shrink: 0;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section h2 {
+            color: var(--primary-color);
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h2::before {
+            content: '✚';
+            color: var(--secondary-color);
+            margin-right: 8px;
+            font-size: 0.9em;
+        }
+
+        .section p {
+            line-height: 1.6;
+            text-align: justify;
+            color: #444;
+        }
+
+        .message-box {
+            background-color: #f8fdff;
+            padding: 20px;
+            border-left: 5px solid var(--secondary-color);
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+        }
+
+        /* === CHỈNH SỬA QUAN TRỌNG NHẤT: Cho điện thoại === */
+        @media (max-width: 768px) {
+            .profile-card {
+                flex-direction: column;
+            }
+            
+            /* TĂNG CHIỀU CAO CHO PHẦN CHỨA ẢNH ĐỂ HIỂN THỊ NHIỀU HƠN */
+            .profile-image {
+                height: 500px; /* Số này tăng từ 350px để ảnh được "vừa vặn" hơn */
+            }
+            
+            .profile-info {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="https://lop12a.github.io/LOP12A/" class="back-btn">
+            <span>Quay lại</span>
+        </a>
+
+        <div class="profile-card">
+            <div class="profile-image">
+                <img src="8e9a1825-3be2-42ac-bdad-a18fa263662e.jpg" alt="Ảnh chân dung Đoàn Việt Anh">
+            </div>
+
+            <div class="profile-info">
+                <div class="header">
+                    <h1>Đoàn Việt Anh</h1>
+                    <span class="badge">🩺 Bác Sĩ Tương Lai</span>
+                </div>
+
+                <ul class="basic-info">
+                    <li><strong>Ngày sinh:</strong> 21/11/2008</li>
+                    <li><strong>Nơi ở:</strong> Đội 1 tổ dân phố Đặng Cầu</li>
+                </ul>
+
+                <div class="section">
+                    <h2>Giới thiệu</h2>
+                    <p>Em là học sinh lớp 12. Em học tốt các môn khoa học tự nhiên như toán, hoá, sinh và mong muốn làm nghề bác sĩ trong tương lai.</p>
+                </div>
+
+                <div class="section">
+                    <h2>Sở thích</h2>
+                    <p>Em có sở thích chơi bóng chuyền trong thời gian rảnh. Môn thể thao này giúp tôi rèn luyện sức khỏe, tăng khả năng phản xạ và tinh thần đồng đội. Em cũng rất thích chơi cùng bạn bè vì vừa vui vẻ vừa giúp gắn kết mọi người.</p>
+                </div>
+
+                <div class="section">
+                    <h2>Lời nhắn</h2>
+                    <div class="message-box">
+                        <p>Em xin gửi đến thầy cô lòng biết ơn sâu sắc vì đã luôn kiên trì, tận tâm và âm thầm dõi theo từng bước trưởng thành của chúng em. Những lời dạy của thầy cô sẽ là hành trang quý giá theo chúng em suốt cuộc đời. Gửi đến các bạn – những người đã cùng mình viết nên thanh xuân này: cảm ơn vì đã xuất hiện, đã cùng nhau tạo nên những kỷ niệm không thể quên. Dù sau này mỗi người một nơi, mong rằng khi nhớ lại, chúng ta vẫn sẽ mỉm cười vì đã từng có nhau.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+da
